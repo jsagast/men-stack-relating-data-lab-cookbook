@@ -8,7 +8,6 @@ const Ingredient=require('../models/ingredient.js')
 
 router.get('/', async (req, res) => {
    try {
-    // const populatedRecipes = await Recipe.find({}).populate('owner').populate('ingredients');
     const populatedRecipes = await Recipe.find({}).populate('owner').populate('ingredients');
     res.render('recipes/index.ejs',{
       recipes:populatedRecipes,
@@ -30,7 +29,7 @@ router.get('/new', async(req,res)=>{
 router.post('/', async (req, res) => {
   try {
     const newRecipe=new Recipe(req.body);
-    console.log(newRecipe);
+    // console.log(newRecipe);
     newRecipe.owner=req.session.user._id
     await newRecipe.save();
     res.redirect('/recipes');
@@ -57,7 +56,7 @@ router.get('/:recipeId', async (req, res) => {
 router.delete('/:recipeId', async (req, res) => {
   try {
     const recipe = await Recipe.findById(req.params.recipeId);
-    // if (listing.owner.equals(req.session.user._id)) {
+    // if (listing.owner.equals(req.session.user._id)) {// for future improvements
     await recipe.deleteOne();
     res.redirect('/recipes');
   // }
